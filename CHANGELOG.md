@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.12.8](https://github.com/Zenoo/address-search/compare/v1.12.7...v1.12.8) (2026-12-15)
+
+
+### Bug Fixes
+
+* Migrate to pnpm, TS, TSDoc ([b44c58b](https://github.com/Zenoo/address-search/commit/b44c58b66301f48a902826b1d7b6a4ee4a14e7b0))
+* Update release package versions ([ca1c7c6](https://github.com/Zenoo/address-search/commit/ca1c7c6f83bae8e7f2826bb4be6f3426510153f7))
+
 ## [1.12.7](https://github.com/Zenoo/address-search/compare/v1.12.6...v1.12.7) (2025-01-14)
 
 
