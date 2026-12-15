@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": [],
+    "strict": true,
+    "newLine": "lf",
+    "noEmitOnError": true,
+    "rootDir": "src",
+    "outDir": ".build"
+  },
+  "files": ["src/index.ts"]
+}

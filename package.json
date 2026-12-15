@@ -12,10 +12,32 @@
     "typeahead"
   ],
   "scripts": {
-    "build": "babel address-search.js -o address-search.min.js && jsdoc . -R README.md -c docs/jsdoc-conf.json && git add -A . && git commit -m \"chore: Docs generation\""
+    "build": "tsc && rollup .build/index.js --format umd --name AddressSearch --file address-search.js && terser address-search.js --compress --mangle --output address-search.min.js && lessc --compress --source-map --source-map-include-source address-search.less address-search.min.css && dts-bundle-generator --external-types google.maps --umd-module-name AddressSearch --out-file dist/address-search.d.ts src/umd.d.ts",
+    "docs": "typedoc",
+    "prepack": "npm run build",
+    "deploy": "npm publish"
   },
   "version": "1.12.7",
+  "packageManager": "pnpm@10.34.9",
   "main": "address-search.js",
+  "types": "dist/address-search.d.ts",
+  "files": [
+    "address-search.js",
+    "address-search.min.js",
+    "dist/address-search.d.ts",
+    "address-search.min.css",
+    "address-search.min.css.map",
+    "address-search.less",
+    "CHANGELOG.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zenoo/address-search.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "author": {
     "name": "Zenoo",
     "url": "https://github.com/Zenoo"
@@ -26,21 +48,20 @@
       "url": "https://github.com/Zenoo"
     }
   ],
-  "licenses": [
-    {
-      "type": "MIT",
-      "url": "http://www.opensource.org/licenses/mit-license.php"
-    }
-  ],
+  "license": "MIT",
   "bugs": "https://github.com/Zenoo/address-search/issues",
   "homepage": "https://github.com/Zenoo/address-search",
   "docs": "https://github.com/Zenoo/address-search#readme",
   "download": "https://github.com/Zenoo/address-search/archive/master.zip",
+  "dependencies": {
+    "@types/google.maps": "^3.67.1"
+  },
   "devDependencies": {
-    "@babel/cli": "^7.26.4",
-    "@babel/core": "^7.26.0",
-    "@babel/preset-env": "^7.26.0",
-    "babel-preset-minify": "^0.5.2",
-    "jsdoc": "^4.0.4"
+    "dts-bundle-generator": "^10.0.0",
+    "less": "^4.9.1",
+    "rollup": "^4.70.0",
+    "terser": "^5.51.4",
+    "typedoc": "^0.28.20",
+    "typescript": "~5.9.3"
   }
 }

@@ -1,0 +1,14 @@
+{
+  "entryPoints": ["src/address-search.ts"],
+  "basePath": ".",
+  "out": ".build/site/api",
+  "name": "AddressSearch",
+  "excludePrivate": true,
+  "githubPages": false,
+  "disableGit": true,
+  "sourceLinkTemplate": "https://github.com/Zenoo/address-search/blob/master/src/{path}#L{line}",
+  "treatWarningsAsErrors": true,
+  "sluggerConfiguration": {
+    "lowercase": false
+  }
+}

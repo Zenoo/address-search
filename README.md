@@ -1,23 +1,35 @@
 # AddressSearch [(Demo)](https://jsfiddle.net/Zenoo0/tqo1mxsc/)
 
-![Dependencies](https://david-dm.org/Zenoo/address-search.svg)
-
 Address searching with typeaheads and multiple choices
 
 ### Doc
 
 * **Installation**
 
-Simply import Google Places API & AddressSearch into your HTML.
+Load the Google Places API and the published AddressSearch files in your HTML.
+
+```html
+<link rel="stylesheet" href="https://zenoo.github.io/address-search/address-search.min.css">
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places"></script>
+<script src="https://zenoo.github.io/address-search/address-search.min.js"></script>
 ```
 
-<link rel="stylesheet" href="address-search.min.css">
-<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places"></script>
-<script src="address-search.min.js"></script>
+For a bundled application, install `address-searcher`. The package includes TypeScript declarations.
+
+```sh
+pnpm add address-searcher
 ```
+
+```ts
+import AddressSearch from 'address-searcher';
+import 'address-searcher/address-search.min.css';
+```
+
+Load the Google Maps JavaScript API with the Places library before creating an instance.
+
 * **How to use**
 
-Create a new [`AddressSearch`](https://zenoo.github.io/address-search/AddressSearch.html) object with a query String or an Element as the first parameter :
+Create an [`AddressSearch`](https://zenoo.github.io/address-search/api/classes/AddressSearch.html) instance with an input element or its selector.
 ```
 let address = new AddressSearch('div.with[any="selector"]', options, delay);
 // OR
@@ -72,12 +84,25 @@ new AddressSearch(element, options, 500);
 ```
 * **Methods**
 
-See the [documentation](https://zenoo.github.io/address-search/AddressSearch.html) for the method definitions.  
+See the [API reference](https://zenoo.github.io/address-search/api/classes/AddressSearch.html#Methods) for the method definitions.
 
 * **Example**
 
 See this [JSFiddle](https://jsfiddle.net/Zenoo0/tqo1mxsc/) for a working example
 
+## Development
+
+Use Node.js 24 and the pnpm version pinned in `package.json`.
+
+```sh
+pnpm install --frozen-lockfile
+```
+
+The library source lives in `src/` and the stylesheet source is `address-search.less`. GitHub Actions generates the scripts, stylesheet, TypeScript declarations, and API reference during release.
+
+Release Please opens release PRs from `master`, including for Dependabot's `build(deps)` commits. Merging a release PR builds the tagged source and publishes it to npm using trusted publishing. After npm publishing succeeds, the workflow deploys the browser files and generated API reference to GitHub Pages.
+
+Set the GitHub Pages publishing source to **GitHub Actions**. The npm trusted publisher for `Zenoo/address-search` uses the workflow filename `release-please.yml`. Release Please also needs GitHub Actions permission to create pull requests.
 
 ## Authors
 

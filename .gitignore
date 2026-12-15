@@ -1,3 +1,10 @@
 example.html
 .npmrc
 node_modules
+/.build/
+/dist/
+/address-search.js
+/address-search.min.js
+/address-search.min.css
+/address-search.min.css.map
+/address-searcher-*.tgz
