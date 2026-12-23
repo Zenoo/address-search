@@ -62,6 +62,6 @@
     "rollup": "^4.70.0",
     "terser": "^5.51.4",
     "typedoc": "^0.28.20",
-    "typescript": "~5.9.3"
+    "typescript": "~6.0.3"
   }
 }
