@@ -59,7 +59,7 @@
   "devDependencies": {
     "dts-bundle-generator": "^10.0.0",
     "less": "^4.9.1",
-    "rollup": "^4.70.0",
+    "rollup": "^5.1.0",
     "terser": "^5.51.4",
     "typedoc": "^0.28.20",
     "typescript": "~5.9.3"
